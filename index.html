@@ -15,6 +15,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <script>
+    try {
+      if (!sessionStorage.getItem("intro") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        sessionStorage.setItem("intro", "1");
+        document.documentElement.classList.add("loading");
+      }
+    } catch {}
     let theme; try { theme = localStorage.getItem("theme"); } catch {}
     document.documentElement.dataset.theme = theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
   </script>
@@ -134,9 +140,70 @@
     .go { margin-top: 0 !important; }
     footer { border-top: 1px solid var(--line); padding-block: 2rem; color: var(--muted); font-size: .9rem; }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    /* intro, from the Figma "Loading Screen" prototype; CSS alone ends it, so it can't get stuck */
+    #intro { display: none; }
+    .loading #intro { display: grid; place-items: center; position: fixed; inset: 0; z-index: 100; overflow: hidden; padding-bottom: 14vh; background: #e7e7e7; color: #f2f3f5; cursor: pointer; animation: intro-out .35s 2.45s forwards; }
+    #intro > * { grid-area: 1 / 1; }
+    #intro::before, #intro::after { content: ""; position: absolute; inset: 0; animation: .55s .3s cubic-bezier(.2,.7,.2,1) backwards; }
+    #intro::before { background: radial-gradient(rgba(255,255,255,.2) 1.6px, transparent 2.2px) 0 0 / 18px 18px #696969; clip-path: polygon(0 0, 100% 0, 100% 68%, 0 31%); animation-name: from-top; }
+    #intro::after { background: repeating-linear-gradient(135deg, rgba(255,255,255,.06) 0 2px, transparent 2px 14px) #252525; clip-path: polygon(0 31%, 100% 68%, 100% 100%, 0 100%); animation-name: from-bottom; }
+    .orbit, .mark { position: relative; z-index: 1; fill: none; }
+    .id { z-index: 1; }
+    .slash { z-index: 1; fill: none; position: absolute; inset: 0; width: 100%; height: 100%; stroke: #e7e7e7; stroke-width: 2; opacity: .55; animation: fade .3s 1.75s forwards; }
+    .slash path { vector-effect: non-scaling-stroke; }
+    .slash path + path { stroke-width: 7; opacity: .45; }
+    .slash.wide { display: none; }
+    .orbit { width: min(80vmin, 34rem); height: auto; stroke: #e7e7e7; stroke-width: 2; animation: fade .3s 1.75s forwards; }
+    .plate { fill: #efefef; stroke: none; animation: pop .45s .15s cubic-bezier(.3,1.4,.5,1) backwards; }
+    .draw { stroke-width: 6; stroke-dasharray: 1; animation: draw .8s .55s ease-out backwards; }
+    .dash { stroke-dasharray: 3 14; animation: turn 9s linear infinite; }
+    .ticks { stroke-width: 14; stroke-dasharray: 2 22.3; opacity: .35; animation: turn 14s linear infinite reverse, appear .4s .7s backwards; }
+    .badge { animation: pop .4s cubic-bezier(.3,1.6,.5,1) backwards; }
+    .badge > rect { fill: #efefef; stroke: none; }
+    .badge > g { stroke: #252525; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .mark { width: min(42vmin, 15rem); animation: logo-in .4s ease-out backwards, logo-zoom .75s 1.9s cubic-bezier(.7,0,.9,.4) forwards; z-index: 2; }
+    .id { position: absolute; left: 0; right: 0; bottom: 6vh; text-align: center; line-height: 1.3; animation: rise .4s .8s ease-out backwards, fade .3s 1.75s forwards; }
+    .id b { display: block; font: 800 1.5rem var(--display); white-space: nowrap; }
+    .id span { font-size: .95rem; }
+    .id i { display: block; width: 13rem; height: 4px; margin: .75rem auto 0; border-radius: 4px; background: #f2f3f5; transform-origin: left; animation: fill 1.3s .6s ease-in-out backwards; }
+    /* desktop: the diagonal runs top to bottom and the panels close in from the sides */
+    @media (min-width: 48rem) and (orientation: landscape) {
+      #intro::before { clip-path: polygon(0 0, 62% 0, 38% 100%, 0 100%); animation-name: from-left; }
+      #intro::after { clip-path: polygon(62% 0, 100% 0, 100% 100%, 38% 100%); animation-name: from-right; }
+      .slash.tall { display: none; }
+      .slash.wide { display: block; }
+      .mark { width: min(36vmin, 20rem); }
+    }
+    @media (max-height: 30rem) { .id { bottom: .75rem; } .id b { font-size: 1rem; } .id span { display: none; } }
+    .loading .hero .art > svg, .loading .art .chip { animation-play-state: paused; }
+    @keyframes from-top { from { transform: translateY(-100%); } }
+    @keyframes from-bottom { from { transform: translateY(100%); } }
+    @keyframes from-left { from { transform: translateX(-100%); } }
+    @keyframes from-right { from { transform: translateX(100%); } }
+    @keyframes logo-in { from { opacity: 0; transform: scale(.7); } }
+    @keyframes logo-zoom { to { transform: scale(28); } }
+    @keyframes draw { from { stroke-dashoffset: 1; } }
+    @keyframes turn { to { transform: rotate(360deg); } }
+    @keyframes appear { from { opacity: 0; } }
+    @keyframes fade { to { opacity: 0; } }
+    @keyframes rise { from { opacity: 0; transform: translateY(1rem); } }
+    @keyframes fill { from { transform: scaleX(0); } }
+    @keyframes intro-out { to { opacity: 0; visibility: hidden; } }
+    @media print { #intro { display: none !important; } }
   </style>
 </head>
 <body>
+  <div id="intro" aria-hidden="true">
+    <svg class="slash tall" viewBox="0 0 100 100" preserveAspectRatio="none"><path pathLength="1" d="M0 26L100 63"/><path pathLength="1" d="M0 36L100 73"/></svg><svg class="slash wide" viewBox="0 0 100 100" preserveAspectRatio="none"><path pathLength="1" d="M58 0L34 100"/><path pathLength="1" d="M66 0L42 100"/></svg>
+    <svg class="orbit" viewBox="-260 -260 520 520"><circle class="plate" r="128"/><circle class="draw" r="150" pathLength="1"/><circle class="dash" r="180"/><circle class="ticks" r="232"/><g transform="translate(-190 -110)"><g class="badge" style="animation-delay:0.8s"><rect x="-30" y="-30" width="60" height="60" rx="16"/><g transform="translate(-18 -18) scale(1.5)"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></g></g></g><g transform="translate(215 -20)"><g class="badge" style="animation-delay:0.95s"><rect x="-30" y="-30" width="60" height="60" rx="16"/><g transform="translate(-18 -18) scale(1.5)"><path d="M12 3 5 14l4 5h6l4-5zM12 3v8M9 22h6"/><circle cx="12" cy="13" r="2"/></g></g></g><g transform="translate(-95 195)"><g class="badge" style="animation-delay:1.1s"><rect x="-30" y="-30" width="60" height="60" rx="16"/><g transform="translate(-18 -18) scale(1.5)"><path d="M7 7h10a5 5 0 0 1 5 5l-1 5c-.5 2-3 2-4 0l-1-2H8l-1 2c-1 2-3.500 2-4 0l-1-5a5 5 0 0 1 5-5zM8 9.500v4M6 11.500h4"/><path d="M16 10h.01M18 12.500h.01"/></g></g></g></svg>
+    <svg class="mark" viewBox="0 0 364 364">
+    <path d="M181 95.1816L164.999 122H104V155H145.309L129.199 182H104V269H80V95H181V95.1816Z" fill="#7D7D7D"/>
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M231.783 165.645C240.828 165.505 249.745 167.794 257.605 172.272C265.465 176.75 271.98 183.254 276.472 191.106C280.964 198.958 283.27 207.87 283.147 216.915C283.024 225.961 280.478 234.808 275.774 242.534C271.07 250.261 264.38 256.585 256.401 260.848C248.422 265.111 239.446 267.156 230.409 266.771C221.371 266.386 212.601 263.584 205.014 258.658C197.427 253.732 191.3 246.862 187.27 238.763L200.54 232.16C203.389 237.887 207.72 242.745 213.084 246.228C218.449 249.711 224.649 251.691 231.04 251.963C237.43 252.235 243.776 250.79 249.417 247.776C255.058 244.762 259.788 240.29 263.114 234.827C266.44 229.364 268.24 223.109 268.327 216.714C268.414 210.319 266.784 204.017 263.608 198.465C260.432 192.914 255.825 188.316 250.268 185.15C244.711 181.984 238.406 180.366 232.011 180.464L231.783 165.645ZM236.931 99.0159C246.703 99.2533 256.236 102.234 264.537 107.649C272.837 113.063 279.601 120.714 284.124 129.802L270.703 137.15C267.432 130.579 262.542 125.048 256.54 121.133C250.539 117.218 243.646 115.063 236.581 114.891C229.515 114.719 222.534 116.538 216.367 120.157C210.199 123.777 205.068 129.064 201.511 135.469C197.954 141.874 196.1 149.163 196.141 156.575C196.182 163.988 198.118 171.253 201.747 177.614C205.375 183.975 210.563 189.199 216.771 192.742C222.979 196.286 229.979 198.019 237.042 197.761L237.57 213.631C227.801 213.988 218.119 211.591 209.534 206.691C200.948 201.79 193.772 194.564 188.753 185.766C183.735 176.968 181.059 166.92 181.001 156.668C180.944 146.416 183.508 136.336 188.428 127.477C193.348 118.618 200.443 111.305 208.973 106.299C217.504 101.293 227.159 98.7785 236.931 99.0159Z" fill="#7D7D7D"/>
+    <path d="M181.165 100.915C189.666 105.023 196.868 111.103 202.057 118.581C207.792 126.847 210.828 136.475 210.806 146.331C210.784 156.188 207.704 165.86 201.931 174.206C197.2 181.045 190.821 186.759 183.33 190.916L204.122 263.956L183.728 268.921L163.449 197.68C158.077 198.504 152.584 198.609 147.143 197.966C145.121 197.727 143.122 197.387 141.154 196.949L141.512 268.445L118.418 268.561L118.107 206.57L141.01 168.197L141.069 179.874C143.791 180.811 146.637 181.464 149.553 181.808C156.803 182.664 164.187 181.587 170.834 178.705C177.48 175.822 183.112 171.254 187.065 165.54C191.018 159.826 193.127 153.203 193.142 146.455C193.158 139.707 191.079 133.114 187.152 127.454C183.551 122.265 178.534 118.061 172.611 115.247L181.165 100.915Z" fill="#7D7D7D"/>
+    <path d="M181.753 39.1267C185.287 39.1298 188.791 39.2629 192.26 39.5188C192.254 39.7239 192.253 39.9297 192.252 40.136C192.241 53.3908 202.976 64.1455 216.231 64.1573C225.732 64.1658 233.947 58.6521 237.844 50.6472C271.651 65.1767 298.706 92.4091 313.002 126.334C303.249 129.376 296.165 138.472 296.155 149.228C296.144 162.483 306.879 173.238 320.134 173.25C321.403 173.251 322.65 173.153 323.866 172.964C324.04 175.871 324.129 178.802 324.127 181.753C324.086 227.005 302.956 267.31 270.042 293.384C267.112 283.45 257.927 276.194 247.043 276.185C233.788 276.173 223.033 286.909 223.021 300.163C223.016 306.256 225.282 311.819 229.019 316.055C214.154 321.295 198.16 324.141 181.5 324.127C159.17 324.107 138.046 318.95 119.24 309.778C123.435 305.461 126.022 299.572 126.027 293.077C126.039 279.822 115.304 269.068 102.049 269.056C92.7091 269.048 84.6111 274.376 80.6377 282.161C54.9541 256.362 39.0917 220.78 39.1266 181.5C39.1426 163.474 42.5064 146.233 48.6272 130.363C50.4068 130.785 52.2628 131.012 54.1715 131.013C67.4263 131.025 78.181 120.289 78.1928 107.035C78.1984 100.757 75.7926 95.0408 71.8509 90.7604C98.0164 59.1855 137.543 39.0874 181.753 39.1267ZM235.131 99.1898C225.359 98.9438 215.702 101.451 207.167 106.449C203.462 108.619 200.026 111.225 196.922 114.203C192.236 108.827 186.411 104.375 179.784 101.124L171.145 115.405C177.051 118.254 182.044 122.488 185.614 127.698C185.79 127.955 185.961 128.215 186.129 128.475C181.51 137.118 179.103 146.874 179.15 156.792C179.172 161.589 179.768 166.342 180.909 170.943C177.532 174.24 173.493 176.932 168.994 178.852C162.331 181.695 154.94 182.729 147.696 181.83C144.782 181.468 141.94 180.799 139.223 179.846L139.233 168.168L116.105 206.406L116.049 268.397L139.144 268.418L139.208 196.921C141.173 197.37 143.169 197.722 145.19 197.973C150.628 198.648 156.121 198.575 161.498 197.784L181.356 269.142L201.78 264.298L199.551 256.292C200.686 257.177 201.86 258.016 203.072 258.804C210.654 263.737 219.422 266.547 228.459 266.94C237.496 267.333 246.474 265.295 254.456 261.04C262.439 256.784 269.135 250.465 273.846 242.743C278.557 235.02 281.111 226.175 281.242 217.13C281.372 208.085 279.075 199.17 274.59 191.315C270.104 183.459 263.595 176.949 255.739 172.464C247.883 167.979 238.968 165.684 229.923 165.815L230.138 180.635C236.533 180.542 242.837 182.165 248.391 185.335C253.945 188.506 258.548 193.109 261.719 198.664C264.89 204.218 266.514 210.521 266.421 216.916C266.329 223.311 264.523 229.564 261.192 235.025C257.862 240.484 253.128 244.952 247.485 247.961C241.841 250.969 235.493 252.411 229.103 252.133C222.713 251.855 216.515 249.868 211.154 246.38C205.793 242.893 201.464 238.031 198.621 232.303L193.572 234.808L181.418 191.136C183.588 189.949 185.664 188.63 187.637 187.193C192.601 195.409 199.481 202.175 207.637 206.84C216.219 211.748 225.898 214.154 235.667 213.806L235.154 197.935C228.091 198.187 221.092 196.448 214.887 192.899C208.683 189.35 203.499 184.121 199.876 177.757C199.565 177.21 199.266 176.655 198.98 176.095C199.368 175.582 199.748 175.063 200.117 174.537C205.94 166.225 209.076 156.57 209.157 146.715C209.21 140.179 207.916 133.736 205.382 127.716C208.063 124.803 211.147 122.304 214.547 120.313C220.718 116.699 227.7 114.887 234.766 115.064C241.831 115.242 248.722 117.404 254.72 121.324C260.718 125.245 265.603 130.781 268.868 137.355L282.297 130.018C277.781 120.926 271.024 113.27 262.728 107.848C254.433 102.426 244.902 99.4359 235.131 99.1898ZM78.0488 269.035L102.049 269.056L102.126 182.056L127.325 182.078L143.459 155.093L102.15 155.056L102.179 122.056L163.178 122.11L179.203 95.3061L179.203 95.1244L78.2035 95.0346L78.0488 269.035Z" fill="#484848"/>
+    </svg>
+    <div class="id"><b>Francis R. Saavedra</b><span>Portfolio</span><i></i></div>
+  </div>
   <a class="skip" href="#main">Skip to content</a>
   <header class="bar">
     <div class="wrap">
@@ -262,6 +329,13 @@
 
   <footer><div class="wrap">© <span id="year">2026</span> Francis R. Saavedra · <a href="#main">Back to top</a></div></footer>
   <script>document.getElementById("year").textContent = new Date().getFullYear();
+    const intro = document.getElementById("intro");
+    const endIntro = () => { document.documentElement.classList.remove("loading"); removeEventListener("keydown", endIntro); };
+    if (document.documentElement.classList.contains("loading")) {
+      intro.onclick = endIntro;
+      addEventListener("keydown", endIntro);
+      intro.addEventListener("animationend", (e) => e.animationName === "intro-out" && endIntro());
+    }
     const $$ = (q) => document.querySelectorAll(q);
     const filter = (cat) => {
       $$("[data-filter]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.filter === cat));
