@@ -52,6 +52,12 @@
     nav ul { display: flex; flex-wrap: wrap; gap: .25rem 1.4rem; }
     nav a { display: inline-block; padding-block: .4rem; color: var(--muted); text-decoration: none; font-weight: 500; font-size: .95rem; }
     nav a:hover { color: var(--ink); }
+    @media (max-width: 30rem) {
+      .bar .wrap { row-gap: .2rem; padding-block: .45rem; }
+      .bar .wrap nav { order: 3; flex: 1 0 100%; }
+      nav ul { flex-wrap: nowrap; justify-content: space-between; gap: .3rem; }
+      nav a { font-size: .85rem; padding-block: .2rem; }
+    }
 
     .hero { display: grid; gap: 2rem; align-items: center; padding-block: clamp(3rem, 9vw, 6.5rem); }
     .hero h1 { font-size: clamp(2.7rem, 8vw, 5.2rem); font-weight: 800; letter-spacing: -.035em; line-height: 1.02; }
@@ -62,9 +68,8 @@
     .logo .teeth path { stroke: #8c919a; stroke-width: 3; }
     .logo .pulse { stroke: none; }
     @media (max-width: 47.99rem) { .logo { margin-inline: auto; } }
+    @media (max-width: 30rem) { .logo { width: 10rem; margin-bottom: 1.25rem; } }
     @media (prefers-reduced-motion: no-preference) {
-      .logo .teeth { transition: transform 1.4s cubic-bezier(.2,.7,.2,1); }
-      .logo:is(:hover, :focus) .teeth { transform: rotate(90deg); }
       .logo:is(:hover, :focus) .pulse { stroke: #fff; stroke-dasharray: 12 40; animation: signal .8s linear infinite; }
       .logo:is(:hover, :focus) circle[r="5"] { fill: #fff; }
       @keyframes signal { to { stroke-dashoffset: -52; } }
@@ -271,7 +276,7 @@
             <h3>PS5 Vault</h3>
             <p>An e-commerce concept. I designed the interface and typography and built the interactive prototypes.</p>
             <ul class="tags"><li>Figma</li><li>UI design</li><li>Prototyping</li></ul>
-            
+            <a class="go" href="https://www.figma.com/proto/MFfUxUfnIKx1tstQX24IgK/PS5-Store?node-id=1-2&amp;starting-point-node-id=1%3A2&amp;t=pzd51GoGqs9GIJQY-1" target="_blank" rel="noopener noreferrer">Open Figma prototype<span class="visually-hidden">: PS5 Vault</span></a>
           </div>
         </article>
         <article class="project" data-cat="game">
@@ -316,7 +321,7 @@
         <div class="cert">
           <div class="shot"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linejoin="round" stroke-linecap="round"><circle cx="160" cy="84" r="52"/><circle cx="160" cy="84" r="38" stroke-dasharray="4 8"/><path d="m140 85 14 14 28-30M128 126l-18 56 26-10 18 20 6-54M192 126l18 56-26-10-18 20-6-54"/></svg><img src="assets/nc2-certification.jpg" alt="NC II certification photo" loading="lazy" onerror="this.remove()" /></div>
           <div>
-            <h3>National Certificate II (NC II)</h3>
+            <h3>NC II</h3>
             <p>Earned in my second year of senior high school.</p>
           </div>
         </div>
@@ -373,6 +378,24 @@
       e.isIntersecting ? link.setAttribute("aria-current", "true") : link.removeAttribute("aria-current");
     }), { rootMargin: "-45% 0px -54% 0px" });
     $$("main section").forEach((x) => spy.observe(x));
+
+    const gear = document.querySelector("svg.logo .teeth");
+    if (gear && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const logo = gear.closest("svg");
+      let angle = 0, speed = 0, last = 0;
+      const spin = (now) => {
+        const dt = Math.min((now - last) / 1000, .05);
+        last = now;
+        const active = logo.matches(":hover") || document.activeElement === logo;
+        const target = active ? 720 : 0;
+        speed += (target - speed) * (1 - Math.exp(-dt / (active ? 1.2 : .22)));
+        if (speed < .05) speed = 0;
+        angle = (angle + speed * dt) % 360;
+        gear.style.transform = `rotate(${angle}deg)`;
+        requestAnimationFrame(spin);
+      };
+      requestAnimationFrame((now) => { last = now; requestAnimationFrame(spin); });
+    }
   </script>
 </body>
 </html>
