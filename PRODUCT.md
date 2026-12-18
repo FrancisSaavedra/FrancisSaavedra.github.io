@@ -8,51 +8,63 @@ web
 
 ## Users
 
-Recruiters, internship coordinators, and small clients evaluating Francis for UI design, front-end, or IT work. They usually arrive from a résumé or a shared link, often on a laptop and sometimes a phone, and give the page under a minute.
+Francis's primary visitors are people evaluating him as an IT student and developer: recruiters, instructors, classmates, collaborators, and friends. They arrive from a shared link, a résumé, or social media, usually on a phone but sometimes on a laptop, and want to understand who he is, what he has actually built, and how to reach him without reading a wall of marketing copy. `[inferred]`
 
 ## Product Purpose
 
-A personal portfolio that makes Francis's range (interface design, front-end web work, game projects) and his contact details obvious fast, so a visitor can decide to reach out. Success means the work reads as real and the contact action takes no hunting.
+A personal portfolio for Francis R. Saavedra, a third-year BS Information Technology student at the Polytechnic University of the Philippines, Sto. Tomas, Batangas. It presents his background, selected projects, tools, NC II certification, and contact channels in a memorable interactive format. Success means a visitor leaves knowing his name, seeing credible project work, and having an obvious way to start a conversation.
 
 ## Positioning
 
-An IT student's portfolio built on shipped project work and hands-on design/development range, not generic coursework.
+An IT student's real project record, spanning front-end development, API integration, Figma prototyping, and collaborative game work, presented through one deliberately art-directed 3D web experience rather than a generic resume template.
 
 ## Operating Context
 
-Static site hosted on GitHub Pages at `francissaavedra.github.io`: one `index.html` plus assets, no build step. Visitors follow project links to live demos or a Figma prototype, then use email, GitHub, or Facebook.
+- A linkable public portfolio, likely hosted as a static site. The project itself is currently a self-contained static page with no backend.
+- Visitors may arrive on a phone, a laptop, or a desktop monitor, with a slow connection or reduced-motion preference.
+- Existing project links point to GitHub Pages and Figma prototypes, so static hosting and outbound links are part of the expected workflow. `[inferred]`
+- No contact form backend, analytics, CMS, or authentication exists or is promised.
 
 ## Capabilities and Constraints
 
-- Single static HTML page; must keep working when opened directly and on GitHub Pages.
-- Four projects: Elden Ring Codex, Character Profiles, PS5 Vault, Cathedread.
-- Project destinations are the existing live URLs and Figma prototype link; Cathedread has no link.
-- Certification: NC II, earned in senior high school.
-- Contact: `francis.saavedra6969@gmail.com`, GitHub `FrancisSaavedra`, Facebook `francis.saavedra.9699`.
+- One-page portfolio with About, Selected Projects, Tools & Skills, Certification, and Contact.
+- A separate Web Worlds section links the unified FFVII game profiles and the Elden Ring Codex.
+- An interactive Three.js scene is the current signature experience; it must remain usable when WebGL is unavailable.
+- Project links: Elden Ring Codex, Character Profiles, The PS5 Vault (Figma). CatheDread has no supplied public link.
+- Contact: email, GitHub, and Facebook.
+- No fabricated dates, employers, clients, testimonials, statistics, or proficiency scores.
+- The available certification asset is a group photograph taken at an assessment center, not a close-up certificate. It must be captioned honestly if shown.
+- No personal portrait is supplied.
+- Must work responsively and respect `prefers-reduced-motion`.
 
 ## Brand Commitments
 
-- Name: Francis R. Saavedra.
-- FRS mark exists at `assets/logo.svg`.
-- Affiliation: PUP Sto. Tomas, Batangas, BS Information Technology, third year.
+- Name: **Francis R. Saavedra**.
+- Identity: **Information Technology student** at the Polytechnic University of the Philippines, Sto. Tomas, Batangas.
+- Existing mark: `assets/logo.svg` (metal badge with FRS lettering).
+- Existing project names and short descriptions are the source of truth.
+- Voice: direct, modest, specific. No inflated claims and no generic motivational copy.
+- Social and professional links: `github.com/FrancisSaavedra`, `francis.saavedra6969@gmail.com`, `facebook.com/francis.saavedra.9699`.
 
 ## Evidence on Hand
 
-- Project screenshots: `assets/elden-ring-codex.jpg`, `assets/sephiroth-portrait.png`, `assets/ps5-vault.png`, `assets/CatheDread.jpg`.
-- Portrait: `assets/portrait.jpg` (extracted from the old page).
-- NC II certificate image: `assets/nc2-certification.jpg`.
-- Live project links recorded in the previous `index.html`.
-
-No testimonials, employment history, project metrics, or awards are on hand. Do not invent them.
+- `assets/elden-ring-codex.jpg`: Elden Ring Codex visual.
+- `assets/sephiroth-portrait.png`: Final Fantasy VII character-profile visual.
+- `assets/ps5-vault.png`: The PS5 Vault storefront capture.
+- `assets/CatheDread.jpg`: CatheDread title/game visual.
+- `assets/nc2-certification.jpg`: NC II assessment cohort photograph.
+- `assets/logo.svg`: existing FRS badge.
+- Live links supplied in the existing site for three projects.
+- Absent: a portrait of Francis, dated résumé entries, testimonials, client work, and a close-up certificate image.
 
 ## Product Principles
 
-- The work is the proof: real screenshots and working links before adjectives.
-- A recruiter should reach contact without hunting.
-- Keep the person in it: school, hobbies, and voice stay visible.
-- One static file, fast on a phone.
-- No invented claims, projects, or credentials.
+1. **Show the work, not a score.** Projects and real tools carry the case; no percentage bars or invented proficiency.
+2. **Keep the person legible.** The 3D experience must never hide the name, the background, or the way to make contact.
+3. **One deliberate world.** Every visual and motion choice belongs to a single 3D-tech language rather than a pile of effects.
+4. **Respect the visitor.** Fast first paint, keyboard access, reduced motion, and honest captions are part of the design.
+5. **Preserve the record.** Real projects, links, and achievements stay exactly as supplied; unknowns stay unknown.
 
 ## Accessibility & Inclusion
 
-Semantic landmarks, keyboard-operable links and controls, visible focus, reduced-motion support, automatic light/dark from the system preference, and alt text for content images.
+Semantic landmarks and headings, visible keyboard focus, 44px touch targets, sufficient contrast in both dark and light sections, meaningful alternative text for project images, and a complete non-animated fallback for reduced-motion or WebGL-unavailable visitors.
